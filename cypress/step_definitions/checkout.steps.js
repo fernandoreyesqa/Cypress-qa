@@ -1,7 +1,4 @@
 import { Given, When, Then, Before } from '@badeball/cypress-cucumber-preprocessor'
-import LoginPage from '../page/login/loginPage'
-import InventoryPage from '../page/inventory/inventoryPage'
-import CarroPage  from '../page/carro/carroPage'
 import CheckoutPage from '../page/checkout/checkoutPage'
 
 Before(() => {
@@ -17,3 +14,23 @@ Before(() => {
   })
 })
 
+Given('que el usuario hace clic en el boton checkout', () => {
+  CheckoutPage.ingresoCheckout()
+
+})
+
+Then('el usuario es redirigido a la página {string}', (url) => {
+  CheckoutPage.validarIngresoCheckout(url)
+})
+
+When('el usuario ingresa {string} en el input de first name', (firstName) => {
+  CheckoutPage.validarCamposObligatoriosFirstName(firstName);
+})
+
+When('hace clic en el boton continuar', () => {
+  CheckoutPage.clickContinuar();
+})
+
+Then('el sistema mostrara mensaje de error de campos faltantes', () => {
+  
+})
